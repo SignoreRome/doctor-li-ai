@@ -1,14 +1,8 @@
 import React from 'react';
 import { CLINIC_INFO } from '../data/clinicData';
-import { Phone, Mail, MapPin, Calendar, Clock, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 
-interface FooterProps {
-  onOpenBooking: () => void;
-  onOpenAdmin: () => void;
-  appointmentCount: number;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenBooking, onOpenAdmin, appointmentCount }) => {
+export const Footer: React.FC = () => {
   return (
     <footer className="bg-slate-900 text-slate-400 text-xs border-t border-slate-800">
       
@@ -74,11 +68,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking, onOpenAdmin, appo
                 </a>
               </li>
               <li>
-                <a href="#calculator" className="hover:text-teal-400 transition-colors">
-                  Калькулятор лечения
-                </a>
-              </li>
-              <li>
                 <a href="#patient-info" className="hover:text-teal-400 transition-colors">
                   Лицензии и реквизиты
                 </a>
@@ -122,16 +111,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking, onOpenAdmin, appo
                 <span>Пн–Пт {CLINIC_INFO.workingHours.weekdays}</span>
               </div>
             </div>
-
-            <div className="pt-2">
-              <button
-                onClick={onOpenBooking}
-                className="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
-              >
-                <Calendar className="w-4 h-4" />
-                <span>Записаться на прием</span>
-              </button>
-            </div>
           </div>
 
         </div>
@@ -144,13 +123,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking, onOpenAdmin, appo
             © {new Date().getFullYear()} {CLINIC_INFO.legalName}. Все права защищены. Имеются противопоказания, необходима консультация специалиста.
           </div>
           <div className="flex items-center gap-4">
-            <button
-              onClick={onOpenAdmin}
-              className="text-slate-400 hover:text-white transition-colors"
-            >
-              Панель администратора {appointmentCount > 0 && `(${appointmentCount})`}
-            </button>
-            <span aria-hidden="true">·</span>
             <a href="#patient-info" className="hover:text-slate-400 transition-colors">
               Политика конфиденциальности
             </a>

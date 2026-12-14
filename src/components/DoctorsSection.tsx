@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
-import { DOCTORS, Doctor } from '../data/clinicData';
-import { Award, GraduationCap, Calendar, Check, ChevronDown, ChevronUp, UserCheck } from 'lucide-react';
+import { DOCTORS } from '../data/clinicData';
+import { Award, GraduationCap, ChevronDown, ChevronUp } from 'lucide-react';
 
-interface DoctorsSectionProps {
-  onSelectDoctorForBooking: (doctorId: string) => void;
-}
-
-export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ onSelectDoctorForBooking }) => {
+export const DoctorsSection: React.FC = () => {
   const [expandedBioId, setExpandedBioId] = useState<string | null>(null);
 
   const toggleBio = (id: string) => {
@@ -98,16 +94,8 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ onSelectDoctorFo
                 {/* Card Action */}
                 <div className="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
                   <div className="text-xs text-slate-400">
-                    Приём по записи
+                    Ведёт приём
                   </div>
-
-                  <button
-                    onClick={() => onSelectDoctorForBooking(doc.id)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors cursor-pointer"
-                  >
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>Записаться к врачу</span>
-                  </button>
                 </div>
 
               </div>

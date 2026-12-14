@@ -1,12 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { BEFORE_AFTER_CASES, BeforeAfterCase } from '../data/clinicData';
-import { Sparkles, Calendar, ArrowRight, User } from 'lucide-react';
+import { BEFORE_AFTER_CASES } from '../data/clinicData';
 
-interface BeforeAfterSectionProps {
-  onOpenBooking: () => void;
-}
-
-export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = ({ onOpenBooking }) => {
+export const BeforeAfterSection: React.FC = () => {
   const [selectedCaseIndex, setSelectedCaseIndex] = useState(0);
   const [sliderPosition, setSliderPosition] = useState(50); // percentage 0 to 100
   const containerRef = useRef<HTMLDivElement>(null);
@@ -162,16 +157,6 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = ({ onOpenBo
                 <span className="text-xs text-slate-400 block font-medium">Срок лечения:</span>
                 <span className="text-sm font-semibold text-teal-700">{currentCase.timeframe}</span>
               </div>
-            </div>
-
-            <div className="pt-2">
-              <button
-                onClick={onOpenBooking}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-xl shadow-xs transition-colors cursor-pointer"
-              >
-                <Calendar className="w-4 h-4" />
-                <span>Записаться на консультацию</span>
-              </button>
             </div>
           </div>
 

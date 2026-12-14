@@ -1,14 +1,8 @@
 import React, { useState } from 'react';
-import { Phone, Calendar, Menu, X, Shield, Clock } from 'lucide-react';
+import { Menu, X, Clock } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
 
-interface NavbarProps {
-  onOpenBooking: (prefill?: { serviceId?: string; doctorId?: string }) => void;
-  onOpenAdmin: () => void;
-  appointmentCount: number;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin, appointmentCount }) => {
+export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -35,15 +29,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin, appo
             >
               {CLINIC_INFO.phoneMobile}
             </a>
-            {appointmentCount > 0 && (
-              <button
-                onClick={onOpenAdmin}
-                className="hidden md:inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/30 hover:bg-teal-500/30 transition-colors"
-                title="Панель администратора записей"
-              >
-                Заявок: {appointmentCount}
-              </button>
-            )}
           </div>
         </div>
       </div>
@@ -84,9 +69,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin, appo
             <a href="#results" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
               До и После
             </a>
-            <a href="#calculator" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
-              Калькулятор
-            </a>
             <a href="#patient-info" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
               О клинике
             </a>
@@ -95,25 +77,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin, appo
             </a>
           </nav>
 
-          {/* Zone 3: 1 Primary CTA with quick call affordance */}
+          {/* Zone 3: Phone with quick call affordance */}
           <div className="flex items-center gap-4 shrink-0">
             <a
               href={`tel:${CLINIC_INFO.phoneLandline}`}
               className="hidden sm:flex flex-col items-end text-right group"
             >
-              <span className="text-xs text-slate-400 font-medium">Телефон для записи</span>
+              <span className="text-xs text-slate-400 font-medium">Телефон клиники</span>
               <span className="text-base font-bold text-slate-900 group-hover:text-teal-600 transition-colors tabular-nums">
                 {CLINIC_INFO.phoneLandline}
               </span>
             </a>
-
-            <button
-              onClick={() => onOpenBooking()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-linear-to-r from-teal-600 to-cyan-600 rounded-xl hover:from-teal-700 hover:to-cyan-700 shadow-md shadow-teal-600/20 active:scale-98 transition-all whitespace-nowrap cursor-pointer"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>Записаться на приём</span>
-            </button>
 
             {/* Mobile menu trigger */}
             <button
@@ -159,13 +133,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin, appo
                 До / После
               </a>
               <a
-                href="#calculator"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700"
-              >
-                Калькулятор
-              </a>
-              <a
                 href="#patient-info"
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700"
@@ -189,15 +156,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenAdmin, appo
                 <a href={`tel:${CLINIC_INFO.phoneLandline}`} className="font-bold text-teal-700">
                   {CLINIC_INFO.phoneLandline}
                 </a>
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenAdmin();
-                  }}
-                  className="text-xs text-slate-500 hover:text-slate-800"
-                >
-                  Заявки ({appointmentCount})
-                </button>
               </div>
             </div>
           </div>

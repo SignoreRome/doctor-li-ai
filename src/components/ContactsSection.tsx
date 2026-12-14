@@ -43,7 +43,7 @@ export const ContactsSection: React.FC = () => {
             <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-3">
               <div className="flex items-center gap-2.5 text-teal-700 font-semibold text-sm">
                 <Phone className="w-4 h-4 shrink-0" />
-                <span>Телефоны для записи</span>
+                <span>Телефоны клиники</span>
               </div>
               <div className="space-y-1.5">
                 <div>

@@ -1,13 +1,8 @@
 import React from 'react';
-import { Calendar, Calculator, ShieldCheck, Award, HeartPulse, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
+import { Phone, ShieldCheck, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
 
-interface HeroSectionProps {
-  onOpenBooking: () => void;
-  onScrollToCalculator: () => void;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, onScrollToCalculator }) => {
+export const HeroSection: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-linear-to-b from-teal-50/50 via-white to-slate-50 pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-slate-200">
       {/* Subtle background ambient mesh */}
@@ -57,23 +52,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, onScrol
               </div>
             </div>
 
-            {/* Primary Action Buttons */}
+            {/* Primary Action Button */}
             <div className="pt-3 flex flex-wrap items-center gap-4">
-              <button
-                onClick={onOpenBooking}
+              <a
+                href={`tel:${CLINIC_INFO.phoneLandline}`}
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-white bg-linear-to-r from-teal-600 to-cyan-600 rounded-xl hover:from-teal-700 hover:to-cyan-700 shadow-lg shadow-teal-600/25 active:scale-98 transition-all cursor-pointer"
               >
-                <Calendar className="w-5 h-5" />
-                <span>Записаться на бесплатный осмотр</span>
-              </button>
-
-              <button
-                onClick={onScrollToCalculator}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-base font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 hover:text-teal-700 shadow-2xs transition-colors cursor-pointer"
-              >
-                <Calculator className="w-5 h-5 text-teal-600" />
-                <span>Рассчитать стоимость</span>
-              </button>
+                <Phone className="w-5 h-5" />
+                <span>Позвонить в клинику</span>
+              </a>
             </div>
 
             {/* Location and contact note */}

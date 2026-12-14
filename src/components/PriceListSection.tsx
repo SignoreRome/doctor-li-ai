@@ -1,12 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { PRICE_LIST, PriceItem, CLINIC_INFO } from '../data/clinicData';
-import { Search, Calendar, Info, Check, HelpCircle, X } from 'lucide-react';
+import { PRICE_LIST, CLINIC_INFO } from '../data/clinicData';
+import { Search, Check, X } from 'lucide-react';
 
-interface PriceListSectionProps {
-  onOpenBooking: (prefill?: { serviceId?: string }) => void;
-}
-
-export const PriceListSection: React.FC<PriceListSectionProps> = ({ onOpenBooking }) => {
+export const PriceListSection: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('all');
 
@@ -109,7 +105,6 @@ export const PriceListSection: React.FC<PriceListSectionProps> = ({ onOpenBookin
                   <th scope="col" className="py-3.5 px-6">Наименование медицинской услуги</th>
                   <th scope="col" className="py-3.5 px-6 whitespace-nowrap">Примечание / Система</th>
                   <th scope="col" className="py-3.5 px-6 text-right whitespace-nowrap">Стоимость</th>
-                  <th scope="col" className="py-3.5 px-6 text-right">Действие</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -128,20 +123,11 @@ export const PriceListSection: React.FC<PriceListSectionProps> = ({ onOpenBookin
                       <td className="py-4 px-6 text-right font-bold text-slate-900 tabular-nums whitespace-nowrap">
                         {item.priceFormatted}
                       </td>
-                      <td className="py-4 px-6 text-right whitespace-nowrap">
-                        <button
-                          onClick={() => onOpenBooking()}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 rounded-lg transition-colors cursor-pointer"
-                        >
-                          <Calendar className="w-3.5 h-3.5 text-teal-600" />
-                          <span>Записаться</span>
-                        </button>
-                      </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={4} className="py-12 text-center text-slate-500">
+                    <td colSpan={3} className="py-12 text-center text-slate-500">
                       По вашему запросу «{searchQuery}» ничего не найдено. Попробуйте изменить формулировку.
                     </td>
                   </tr>

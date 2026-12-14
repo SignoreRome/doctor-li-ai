@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
 import { SERVICES, ServiceDetail, DOCTORS } from '../data/clinicData';
-import { ArrowRight, Check, Clock, ChevronRight, X, Shield, Sparkles } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 
-interface ServicesSectionProps {
-  onSelectServiceForBooking: (serviceId: string) => void;
-}
-
-export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServiceForBooking }) => {
+export const ServicesSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedService, setSelectedService] = useState<ServiceDetail | null>(null);
 
@@ -110,22 +106,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setSelectedService(service)}
-                    className="text-xs font-semibold text-slate-600 hover:text-teal-700 p-2 rounded-lg hover:bg-slate-200/60 transition-colors"
-                    title="Подробнее об услуге"
-                  >
-                    Подробнее
-                  </button>
-                  <button
-                    onClick={() => onSelectServiceForBooking(service.id)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors cursor-pointer"
-                  >
-                    <span>Записаться</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                <button
+                  onClick={() => setSelectedService(service)}
+                  className="text-xs font-semibold text-slate-600 hover:text-teal-700 p-2 rounded-lg hover:bg-slate-200/60 transition-colors"
+                  title="Подробнее об услуге"
+                >
+                  Подробнее
+                </button>
               </div>
 
             </div>
@@ -217,24 +204,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 </span>
               </div>
 
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => setSelectedService(null)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
-                >
-                  Закрыть
-                </button>
-                <button
-                  onClick={() => {
-                    const id = selectedService.id;
-                    setSelectedService(null);
-                    onSelectServiceForBooking(id);
-                  }}
-                  className="px-5 py-2.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg shadow-sm transition-colors"
-                >
-                  Записаться на эту процедуру
-                </button>
-              </div>
+              <button
+                onClick={() => setSelectedService(null)}
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
+              >
+                Закрыть
+              </button>
             </div>
 
           </div>
