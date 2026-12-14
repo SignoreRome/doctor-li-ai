@@ -9,7 +9,6 @@ import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
 import { PriceListSection } from './components/PriceListSection';
 import { DoctorsSection } from './components/DoctorsSection';
-import { BeforeAfterSection } from './components/BeforeAfterSection';
 import { PatientInfoSection } from './components/PatientInfoSection';
 import { ContactsSection } from './components/ContactsSection';
 import { Footer } from './components/Footer';
@@ -32,8 +31,6 @@ export default function App() {
         <PriceListSection />
 
         <DoctorsSection />
-
-        <BeforeAfterSection />
 
         <PatientInfoSection />
 

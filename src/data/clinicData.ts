@@ -34,17 +34,6 @@ export interface PriceItem {
   note?: string;
 }
 
-export interface BeforeAfterCase {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  doctor: string;
-  timeframe: string;
-  beforeImgDesc: string;
-  afterImgDesc: string;
-}
-
 export const CLINIC_INFO = {
   name: 'Доктор Ли',
   legalName: 'ООО «Доктор Ли»',
@@ -353,39 +342,6 @@ export const PRICE_LIST: PriceItem[] = [
   { id: 'p-diag-1', category: 'diagnostics', name: 'Первичный консультативный осмотр врачом-стоматологом', price: 0, priceFormatted: '0 ₽*', note: '*Бесплатно при продолжении лечения в клинике' },
   { id: 'p-diag-2', category: 'diagnostics', name: 'Прицельная цифровая радиовизиография', price: 400, priceFormatted: '400 ₽' },
   { id: 'p-diag-3', category: 'diagnostics', name: 'Составление подробного комплексного финансового плана лечения', price: 0, priceFormatted: '0 ₽' }
-];
-
-export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
-  {
-    id: 'case-1',
-    title: 'Тотальная имплантация и циркониевые коронки',
-    category: 'Имплантация и ортопедия',
-    description: 'Пациент обратился с жалобами на отсутствие жевательных зубов и сколы фронтальной группы. Проведена имплантация системы Hiossen и протезирование диоксидом циркония.',
-    doctor: 'Зубарев С.В., Сарыев Э.Б.',
-    timeframe: '4 месяца',
-    beforeImgDesc: 'Множественные дефекты, сниженная высота прикуса, потемнение эмали',
-    afterImgDesc: 'Идеальная окклюзия, восстановленная анатомия, безупречная эстетика улыбки'
-  },
-  {
-    id: 'case-2',
-    title: 'Художественная реставрация фронтальных резцов',
-    category: 'Терапия',
-    description: 'Лечение запущенного кариеса передней группы зубов с сохранением витальности пульпы и послойным восстановлением прозрачности режущего края.',
-    doctor: 'Ли Вадим Владимирович',
-    timeframe: '1 визит (1.5 часа)',
-    beforeImgDesc: 'Глубокий пришеечный и контактный кариес, неровный край зубов',
-    afterImgDesc: 'Естественный блеск, отсутствие видимых границ реставрации'
-  },
-  {
-    id: 'case-3',
-    title: 'Комплексная гигиена AirFlow и снятие зубного камня',
-    category: 'Профгигиена',
-    description: 'Удаление массивных поддесневых зубных отложений и стойкого кофейного налета ультразвуком и мелкодисперсным порошком AirFlow.',
-    doctor: 'Ли Олег Вадимович',
-    timeframe: '45 минут',
-    beforeImgDesc: 'Плотный зубной камень, налет курильщика, кровоточивость краевой десны',
-    afterImgDesc: 'Осветление на 2 тона, здоровый розовый десневой контур'
-  }
 ];
 
 export const PATIENT_REVIEWS = [

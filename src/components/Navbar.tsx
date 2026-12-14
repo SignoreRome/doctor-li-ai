@@ -66,9 +66,6 @@ export const Navbar: React.FC = () => {
             <a href="#doctors" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
               Врачи
             </a>
-            <a href="#results" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
-              До и После
-            </a>
             <a href="#patient-info" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
               О клинике
             </a>
@@ -124,13 +121,6 @@ export const Navbar: React.FC = () => {
                 className="p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700"
               >
                 Наши врачи
-              </a>
-              <a
-                href="#results"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700"
-              >
-                До / После
               </a>
               <a
                 href="#patient-info"

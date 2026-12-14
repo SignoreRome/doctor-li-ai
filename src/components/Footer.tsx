@@ -63,11 +63,6 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#results" className="hover:text-teal-400 transition-colors">
-                  Клинические примеры До/После
-                </a>
-              </li>
-              <li>
                 <a href="#patient-info" className="hover:text-teal-400 transition-colors">
                   Лицензии и реквизиты
                 </a>
