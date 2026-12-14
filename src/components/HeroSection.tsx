@@ -115,22 +115,6 @@ export const HeroSection: React.FC = () => {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-slate-100 font-semibold block">Атравматичные и безболезненные методики</strong>
-                      <span className="text-slate-300 text-xs">Современная карпульная анестезия, коффердам и бережное сохранение костной ткани.</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-slate-100 font-semibold block">Фиксированная смета без доплат</strong>
-                      <span className="text-slate-300 text-xs">План лечения и стоимость согласовываются с вами до начала манипуляций.</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
-                    <div>
                       <strong className="text-slate-100 font-semibold block">Собственные опытные ортопеды и хирурги</strong>
                       <span className="text-slate-300 text-xs">Слаженная команда врачей ведет пациента от первого снимка до идеальной улыбки.</span>
                     </div>
