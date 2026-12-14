@@ -95,10 +95,6 @@ export const Footer: React.FC = () => {
                 <a href={`tel:${CLINIC_INFO.phoneLandline}`} className="hover:text-teal-400 font-bold tabular-nums">
                   {CLINIC_INFO.phoneLandline}
                 </a>
-                <span className="text-slate-500">/</span>
-                <a href={`tel:${CLINIC_INFO.phoneMobile}`} className="hover:text-teal-400 tabular-nums">
-                  {CLINIC_INFO.phoneMobile}
-                </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-teal-400 shrink-0" />

@@ -24,10 +24,10 @@ export const Navbar: React.FC = () => {
 
           <div className="flex items-center gap-4">
             <a
-              href={`tel:${CLINIC_INFO.phoneMobile}`}
+              href={`tel:${CLINIC_INFO.phoneLandline}`}
               className="hover:text-teal-400 transition-colors tabular-nums font-medium"
             >
-              {CLINIC_INFO.phoneMobile}
+              {CLINIC_INFO.phoneLandline}
             </a>
           </div>
         </div>

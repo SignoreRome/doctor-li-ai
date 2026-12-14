@@ -1,6 +1,6 @@
 import React from 'react';
 import { CLINIC_INFO } from '../data/clinicData';
-import { MapPin, Phone, Mail, Clock, ExternalLink, MessageCircle, Navigation } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ExternalLink, Navigation } from 'lucide-react';
 
 export const ContactsSection: React.FC = () => {
   return (
@@ -45,25 +45,14 @@ export const ContactsSection: React.FC = () => {
                 <Phone className="w-4 h-4 shrink-0" />
                 <span>Телефоны клиники</span>
               </div>
-              <div className="space-y-1.5">
-                <div>
-                  <a
-                    href={`tel:${CLINIC_INFO.phoneLandline}`}
-                    className="text-lg font-bold text-slate-900 hover:text-teal-700 transition-colors tabular-nums block"
-                  >
-                    {CLINIC_INFO.phoneLandline}
-                  </a>
-                  <span className="text-[11px] text-slate-400">Городской телефон клиники</span>
-                </div>
-                <div>
-                  <a
-                    href={`tel:${CLINIC_INFO.phoneMobile}`}
-                    className="text-base font-semibold text-slate-700 hover:text-teal-700 transition-colors tabular-nums block"
-                  >
-                    {CLINIC_INFO.phoneMobile}
-                  </a>
-                  <span className="text-[11px] text-slate-400">Мобильный / WhatsApp для консультаций</span>
-                </div>
+              <div>
+                <a
+                  href={`tel:${CLINIC_INFO.phoneLandline}`}
+                  className="text-lg font-bold text-slate-900 hover:text-teal-700 transition-colors tabular-nums block"
+                >
+                  {CLINIC_INFO.phoneLandline}
+                </a>
+                <span className="text-[11px] text-slate-400">Городской телефон клиники</span>
               </div>
             </div>
 
@@ -94,22 +83,12 @@ export const ContactsSection: React.FC = () => {
             </div>
 
             {/* Direct messengers */}
-            <div className="pt-2 flex items-center gap-3">
-              <a
-                href={CLINIC_INFO.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-2xs"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Написать в WhatsApp</span>
-              </a>
-
+            <div className="pt-2">
               <a
                 href={CLINIC_INFO.map2gisUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="py-3 px-4 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-2xs"
+                className="py-3 px-4 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-2xs"
               >
                 <span>2ГИС</span>
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />

@@ -138,19 +138,16 @@ export const HeroSection: React.FC = () => {
                 </div>
 
                 {/* Direct quick action inside card */}
-                <div className="pt-4 border-t border-teal-500/20 flex items-center justify-between">
+                <div className="pt-4 border-t border-teal-500/20 flex items-center">
                   <div className="text-xs text-slate-300">
-                    Городской: <span className="font-bold text-white tabular-nums">{CLINIC_INFO.phoneLandline}</span>
+                    <span>Городской: </span>
+                    <a
+                      href={`tel:${CLINIC_INFO.phoneLandline}`}
+                      className="font-bold text-white hover:text-teal-300 transition-colors tabular-nums"
+                    >
+                      {CLINIC_INFO.phoneLandline}
+                    </a>
                   </div>
-                  <a
-                    href={CLINIC_INFO.whatsappUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-white transition-colors"
-                  >
-                    <span>Написать в WhatsApp</span>
-                    <span>→</span>
-                  </a>
                 </div>
 
               </div>
