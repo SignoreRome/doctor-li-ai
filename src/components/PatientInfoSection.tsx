@@ -1,6 +1,6 @@
 import React from 'react';
-import { CLINIC_INFO, PATIENT_REVIEWS, PATIENT_RULES } from '../data/clinicData';
-import { ShieldCheck, FileText, Star, CheckCircle, Building2 } from 'lucide-react';
+import { CLINIC_INFO, PATIENT_RULES } from '../data/clinicData';
+import { ShieldCheck, FileText, Building2 } from 'lucide-react';
 
 export const PatientInfoSection: React.FC = () => {
   return (
@@ -54,42 +54,6 @@ export const PatientInfoSection: React.FC = () => {
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {rule.text}
                 </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Patient Reviews */}
-        <div>
-          <div className="max-w-2xl mb-8">
-            <div className="text-xs font-semibold uppercase tracking-wider text-teal-700 mb-1">
-              Отзывы пациентов
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Что говорят о клинике «Доктор Ли»
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PATIENT_REVIEWS.map((rev) => (
-              <div key={rev.id} className="p-6 rounded-2xl border border-slate-200 bg-white shadow-2xs space-y-4 flex flex-col justify-between">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-amber-400">
-                      {[...Array(rev.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                      ))}
-                    </div>
-                    <span className="text-[11px] text-slate-400">{rev.date}</span>
-                  </div>
-                  <p className="text-xs text-slate-700 leading-relaxed italic">
-                    «{rev.text}»
-                  </p>
-                </div>
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-900">{rev.name}</span>
-                  <span className="text-teal-700 font-medium">{rev.service}</span>
-                </div>
               </div>
             ))}
           </div>
