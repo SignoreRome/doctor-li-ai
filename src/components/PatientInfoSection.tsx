@@ -1,14 +1,14 @@
 import React from 'react';
 import { CLINIC_INFO, PATIENT_REVIEWS, PATIENT_RULES } from '../data/clinicData';
-import { ShieldCheck, FileText, Star, CheckCircle, Building2, HeartHandshake } from 'lucide-react';
+import { ShieldCheck, FileText, Star, CheckCircle, Building2 } from 'lucide-react';
 
 export const PatientInfoSection: React.FC = () => {
   return (
     <section id="patient-info" className="py-20 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
         
-        {/* Top: Safety and Guarantee Banner */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Top: Safety and Licence Banner */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-6 rounded-2xl bg-teal-50/70 border border-teal-200/80 space-y-3">
             <div className="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
@@ -30,18 +30,6 @@ export const PatientInfoSection: React.FC = () => {
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Деятельность клиники полностью сертифицирована Министерством здравоохранения Новосибирской области. Лицензия ЛО-54-01-003841.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-cyan-50/70 border border-cyan-200/80 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-600 text-white flex items-center justify-center">
-              <HeartHandshake className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-bold text-slate-900">
-              Гарантия на все работы
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Предоставляем официальную письменную гарантию на пломбы, коронки и имплантацию с выдачей паспорта установленного изделия.
             </p>
           </div>
         </div>

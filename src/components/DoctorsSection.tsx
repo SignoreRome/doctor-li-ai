@@ -21,10 +21,6 @@ export const DoctorsSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Опытная команда специалистов
           </h2>
-          <p className="mt-3 text-slate-600 leading-relaxed text-base">
-            Главный врач и ведущие доктора клиники «Доктор Ли» обладают многолетним практическим стажем, 
-            регулярно повышают квалификацию и применяют бережные передовые методики лечения.
-          </p>
         </div>
 
         {/* Doctors Grid */}
@@ -61,11 +57,6 @@ export const DoctorsSection: React.FC = () => {
                     <Award className="w-4 h-4 text-teal-600 shrink-0" />
                     <span>{doc.experience}</span>
                   </div>
-
-                  {/* Bio */}
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {doc.bio}
-                  </p>
 
                   {/* Education accordions */}
                   <div className="pt-1">
