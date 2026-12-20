@@ -1,9 +1,40 @@
-import React, { useState } from 'react';
-import { Menu, X, Clock } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, Clock, ChevronDown } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
+
+const PATIENT_LINKS = [
+  { label: 'Правила поведения', to: '/rules' },
+  { label: 'Надзорные органы', to: '/supervisory' },
+  { label: 'Лицензия', to: '/license' },
+  { label: 'Реквизиты', to: '/requisites' },
+  { label: 'Документы', to: '/documents' },
+];
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [patientMenuOpen, setPatientMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setPatientMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  const isHome = location.pathname === '/';
+  const patientActive = PATIENT_LINKS.some((item) => item.to === location.pathname);
+
+  const navItems = [
+    { label: 'Услуги', to: '/#services', active: isHome && location.hash === '#services' },
+    { label: 'Цены', to: '/price', active: location.pathname === '/price' },
+    { label: 'Врачи', to: '/#doctors', active: isHome && location.hash === '#doctors' },
+    { label: 'Контакты', to: '/#contacts', active: isHome && location.hash === '#contacts' },
+  ];
+
+  const linkClass = (active: boolean) =>
+    `transition-colors whitespace-nowrap py-1 ${
+      active ? 'text-teal-700 font-semibold' : 'hover:text-teal-600'
+    }`;
 
   return (
     <>
@@ -33,14 +64,21 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Navigation: 3-Zone Contract */}
+      {/* Main Navigation */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-8">
-          
           {/* Zone 1: Brand title wordmark */}
-          <a href="#" className="flex items-center gap-3 shrink-0 group">
+          <Link to="/" className="flex items-center gap-3 shrink-0 group">
             <div className="w-10 h-10 rounded-xl bg-linear-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white shadow-sm shadow-teal-500/20 group-hover:scale-105 transition-transform">
-              <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                className="w-6 h-6 text-white"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M12 2C8.5 2 6 4.5 6 8c0 3.5 1.5 7 3 11 1 2.5 2 3 3 3s2-.5 3-3c1.5-4 3-7.5 3-11 0-3.5-2.5-6-6-6z" />
                 <path d="M9 10c1 1 2 1 3 0" />
               </svg>
@@ -53,25 +91,62 @@ export const Navbar: React.FC = () => {
                 {CLINIC_INFO.type}
               </span>
             </div>
-          </a>
+          </Link>
 
-          {/* Zone 2: 4-5 Clean single-line nav links */}
+          {/* Zone 2: Navigation links */}
           <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
-            <a href="#services" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
-              Услуги
-            </a>
-            <a href="#prices" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
-              Цены
-            </a>
-            <a href="#doctors" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
-              Врачи
-            </a>
-            <a href="#patient-info" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
-              О клинике
-            </a>
-            <a href="#contacts" className="hover:text-teal-600 transition-colors whitespace-nowrap py-1">
-              Контакты
-            </a>
+            {navItems.slice(0, 3).map((item) => (
+              <Link key={item.to} to={item.to} className={linkClass(item.active)}>
+                {item.label}
+              </Link>
+            ))}
+
+            <div
+              className="relative"
+              onMouseEnter={() => setPatientMenuOpen(true)}
+              onMouseLeave={() => setPatientMenuOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setPatientMenuOpen((open) => !open)}
+                className={`flex items-center gap-1 whitespace-nowrap py-1 transition-colors ${
+                  patientActive ? 'text-teal-700 font-semibold' : 'hover:text-teal-600'
+                }`}
+                aria-expanded={patientMenuOpen}
+                aria-haspopup="true"
+              >
+                Пациентам
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${patientMenuOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {patientMenuOpen && (
+                <div className="absolute top-full left-0 pt-2 z-50">
+                  <div className="w-64 rounded-2xl border border-slate-200 bg-white shadow-xl py-2">
+                    {PATIENT_LINKS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className={`block px-4 py-2.5 text-sm transition-colors ${
+                          location.pathname === item.to
+                            ? 'bg-teal-50 text-teal-700 font-semibold'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-teal-700'
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {navItems.slice(3).map((item) => (
+              <Link key={item.to} to={item.to} className={linkClass(item.active)}>
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
           {/* Zone 3: Phone with quick call affordance */}
@@ -101,47 +176,60 @@ export const Navbar: React.FC = () => {
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-slate-200 bg-white px-6 py-5 shadow-xl space-y-4 animate-in slide-in-from-top duration-200">
             <div className="grid grid-cols-2 gap-3 text-sm font-medium">
-              <a
-                href="#services"
+              {navItems.slice(0, 3).map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`p-2.5 rounded-lg ${
+                    item.active
+                      ? 'bg-teal-50 text-teal-700 font-semibold'
+                      : 'bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700'
+                  }`}
+                >
+                  {item.label === 'Услуги' ? 'Услуги' : item.label === 'Врачи' ? 'Наши врачи' : item.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">
+                Пациентам
+              </div>
+              <div className="grid grid-cols-2 gap-3 text-sm font-medium">
+                {PATIENT_LINKS.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`p-2.5 rounded-lg ${
+                      location.pathname === item.to
+                        ? 'bg-teal-50 text-teal-700 font-semibold'
+                        : 'bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 text-sm font-medium">
+              <Link
+                to="/#contacts"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700"
-              >
-                Услуги
-              </a>
-              <a
-                href="#prices"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700"
-              >
-                Прайс-лист
-              </a>
-              <a
-                href="#doctors"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700"
-              >
-                Наши врачи
-              </a>
-              <a
-                href="#patient-info"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700"
-              >
-                Лицензии и реквизиты
-              </a>
-              <a
-                href="#contacts"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700 col-span-2"
+                className={`p-2.5 rounded-lg ${
+                  isHome && location.hash === '#contacts'
+                    ? 'bg-teal-50 text-teal-700 font-semibold'
+                    : 'bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700'
+                }`}
               >
                 Контакты и проезд
-              </a>
+              </Link>
             </div>
 
             <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-              <div className="text-xs text-slate-500">
-                {CLINIC_INFO.address}
-              </div>
+              <div className="text-xs text-slate-500">{CLINIC_INFO.address}</div>
               <div className="flex items-center justify-between text-sm">
                 <a href={`tel:${CLINIC_INFO.phoneLandline}`} className="font-bold text-teal-700">
                   {CLINIC_INFO.phoneLandline}

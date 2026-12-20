@@ -54,7 +54,7 @@ export const CLINIC_INFO = {
   account: '407 028 107 022 400 011 46',
   corrAccount: '301 018 102 500 400 008 67',
   bik: '045004867',
-  license: 'ЛО-54-01-003841 от 04.04.2016 г. на осуществление медицинской деятельности',
+  license: 'ЛО-54-01-004200 от 22.12.2016 г. на осуществление медицинской деятельности',
   map2gisUrl: 'https://2gis.ru/novosibirsk/search/%D1%83%D0%BB.%20%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D1%8F%D0%BA%D0%BE%D0%B2-%D0%93%D0%B2%D0%B0%D1%80%D0%B4%D0%B5%D0%B9%D1%86%D0%B5%D0%B2%2063',
   yandexMapUrl: 'https://yandex.ru/maps/?text=%D0%B3.+%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D1%8F%D0%BA%D0%BE%D0%B2-%D0%93%D0%B2%D0%B0%D1%80%D0%B4%D0%B5%D0%B9%D1%86%D0%B5%D0%B2+63'
 };
