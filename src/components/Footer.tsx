@@ -19,29 +19,12 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Col 1: Brand & License */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-linear-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white">
-                <svg
-                  className="w-5 h-5 text-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 2C8.5 2 6 4.5 6 8c0 3.5 1.5 7 3 11 1 2.5 2 3 3 3s2-.5 3-3c1.5-4 3-7.5 3-11 0-3.5-2.5-6-6-6z" />
-                  <path d="M9 10c1 1 2 1 3 0" />
-                </svg>
-              </div>
-              <div>
-                <span className="text-lg font-bold text-white tracking-tight block">
-                  {CLINIC_INFO.name}
-                </span>
-                <span className="text-[11px] text-teal-400 uppercase tracking-wider block">
-                  {CLINIC_INFO.type}
-                </span>
-              </div>
+            <div>
+              <img
+                src="/logo.png"
+                alt="Доктор Ли — стоматологическая клиника"
+                className="h-16 w-auto"
+              />
             </div>
 
             <p className="text-slate-400 leading-relaxed text-xs max-w-sm">
