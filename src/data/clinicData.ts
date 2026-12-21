@@ -116,7 +116,7 @@ export const DOCTORS: Doctor[] = [
     id: 'li-oleg',
     name: 'Ли Олег Вадимович',
     role: 'Стоматолог',
-    speciality: 'Врач стоматолог общей практики',
+    speciality: 'Врач стоматолог хирург-имплантолог',
     experience: 'Стаж 8 лет',
     initials: 'ЛОВ',
     education: [

@@ -40,7 +40,7 @@ export const HeroSection: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
               <div className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
                 <div className="text-2xl font-bold text-teal-700 tabular-nums">0 ₽</div>
-                <div className="text-xs text-slate-500 mt-0.5 font-medium">Консультация и план лечения</div>
+                <div className="text-xs text-slate-500 mt-0.5 font-medium">Консультация</div>
               </div>
               <div className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
                 <div className="text-2xl font-bold text-slate-900 tabular-nums">&gt;20 лет</div>

@@ -32,6 +32,17 @@ const DocumentList: React.FC<{ docs: DocLink[] }> = ({ docs }) => (
   </ul>
 );
 
+const PATIENT_DOCS: DocLink[] = [
+  {
+    title: 'Договор на оказание платных стоматологических услуг',
+    href: '/docs/contract-platnye-uslugi.pdf',
+  },
+  {
+    title: 'Согласие на обработку персональных данных',
+    href: '/docs/personal-data-consent.pdf',
+  },
+];
+
 export const DocumentsPage: React.FC = () => {
   const regulatoryDocs: DocLink[] = [...SUPERVISORY_DOCS, SUPERVISORY_PROGRAM_DOC];
 
@@ -40,12 +51,19 @@ export const DocumentsPage: React.FC = () => {
       <PageHeader
         eyebrow="Пациентам"
         title="Документы"
-        description="Лицензия клиники и нормативные документы в сфере охраны здоровья."
+        description="Договор, согласие на обработку персональных данных, лицензия клиники и нормативные документы в сфере охраны здоровья."
         icon={FolderOpen}
       />
 
       <section className="py-10 sm:py-14">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 space-y-8">
+          <div className="rounded-2xl bg-white border border-slate-200 shadow-xs p-5 sm:p-8 space-y-4">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900">
+              Документы для пациентов
+            </h2>
+            <DocumentList docs={PATIENT_DOCS} />
+          </div>
+
           <div className="rounded-2xl bg-white border border-slate-200 shadow-xs p-5 sm:p-8 space-y-4">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">Лицензия</h2>
             <DocumentList docs={LICENSE_INFO.files} />
