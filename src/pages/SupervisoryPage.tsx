@@ -136,11 +136,12 @@ export const SupervisoryPage: React.FC = () => {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[480px] text-sm">
+                <caption className="sr-only">График работы приёмной Росздравнадзора по Новосибирской области</caption>
                 <thead>
                   <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wider text-slate-500">
-                    <th className="px-5 sm:px-6 py-3 font-semibold">День недели</th>
-                    <th className="px-5 py-3 font-semibold">Режим работы</th>
-                    <th className="px-5 sm:px-6 py-3 font-semibold">Перерыв</th>
+                    <th scope="col" className="px-5 sm:px-6 py-3 font-semibold">День недели</th>
+                    <th scope="col" className="px-5 py-3 font-semibold">Режим работы</th>
+                    <th scope="col" className="px-5 sm:px-6 py-3 font-semibold">Перерыв</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">

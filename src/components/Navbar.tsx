@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Clock, ChevronDown } from 'lucide-react';
+import { Menu, X, Clock, ChevronDown, Eye } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
+import { useA11y } from '../a11y/AccessibilityContext';
 
 const PATIENT_LINKS = [
   { label: 'Правила поведения', to: '/rules' },
@@ -15,6 +16,7 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [patientMenuOpen, setPatientMenuOpen] = useState(false);
   const location = useLocation();
+  const { settings, toggleEnabled } = useA11y();
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -60,6 +62,18 @@ export const Navbar: React.FC = () => {
             >
               {CLINIC_INFO.phoneLandline}
             </a>
+            <button
+              type="button"
+              onClick={toggleEnabled}
+              aria-label="Версия для слабовидящих"
+              aria-pressed={settings.enabled}
+              className="flex items-center gap-1.5 hover:text-teal-400 transition-colors whitespace-nowrap"
+            >
+              <Eye className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+              <span className="hidden sm:inline">
+                {settings.enabled ? 'Обычная версия' : 'Для слабовидящих'}
+              </span>
+            </button>
           </div>
         </div>
       </div>
@@ -226,6 +240,19 @@ export const Navbar: React.FC = () => {
               >
                 Контакты и проезд
               </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  toggleEnabled();
+                  setMobileMenuOpen(false);
+                }}
+                aria-label="Версия для слабовидящих"
+                aria-pressed={settings.enabled}
+                className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-50 text-slate-800 hover:bg-teal-50 hover:text-teal-700 text-left"
+              >
+                <Eye className="w-4 h-4 shrink-0" />
+                <span>{settings.enabled ? 'Обычная версия' : 'Для слабовидящих'}</span>
+              </button>
             </div>
 
             <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
