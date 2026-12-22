@@ -73,26 +73,28 @@ export const DoctorsSection: React.FC = () => {
                   </div>
 
                   {/* Education accordions */}
-                  <div className="pt-1">
-                    <button
-                      onClick={() => toggleBio(doc.id)}
-                      className="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1 cursor-pointer"
-                    >
-                      <GraduationCap className="w-3.5 h-3.5" />
-                      <span>{isExpanded ? 'Скрыть образование' : 'Образование и сертификаты'}</span>
-                      {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                    </button>
+                  {doc.education.length > 0 && (
+                    <div className="pt-1">
+                      <button
+                        onClick={() => toggleBio(doc.id)}
+                        className="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1 cursor-pointer"
+                      >
+                        <GraduationCap className="w-3.5 h-3.5" />
+                        <span>{isExpanded ? 'Скрыть образование' : 'Образование и сертификаты'}</span>
+                        {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                      </button>
 
-                    {isExpanded && (
-                      <ul className="mt-2.5 space-y-1.5 text-xs text-slate-600 border-l-2 border-teal-200 pl-3">
-                        {doc.education.map((edu, idx) => (
-                          <li key={idx} className="leading-snug">
-                            {edu}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
+                      {isExpanded && (
+                        <ul className="mt-2.5 space-y-1.5 text-xs text-slate-600 border-l-2 border-teal-200 pl-3">
+                          {doc.education.map((edu, idx) => (
+                            <li key={idx} className="leading-snug">
+                              {edu}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
 
                 </div>
 

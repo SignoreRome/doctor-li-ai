@@ -125,10 +125,7 @@ export const DOCTORS: Doctor[] = [
     experience: 'Стаж 8 лет',
     initials: 'ЛОВ',
     photo: '/images/doctors/li-oleg.webp',
-    education: [
-      'НГМУ, Стоматологический факультет',
-      'Повышение квалификации по превентивной и терапевтической стоматологии'
-    ]
+    education: []
   },
   {
     id: 'gushchina-nina',
