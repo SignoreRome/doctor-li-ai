@@ -13,7 +13,6 @@ export const ServicesSection: React.FC = () => {
     { id: 'orthopedics', label: 'Коронки и виниры' },
     { id: 'surgery', label: 'Удаление зубов' },
     { id: 'hygiene', label: 'Профгигиена' },
-    { id: 'diagnostics', label: 'Диагностика' },
   ];
 
   const filteredServices = activeCategory === 'all'
@@ -87,14 +86,16 @@ export const ServicesSection: React.FC = () => {
                 </p>
 
                 {/* Key advantages highlights */}
-                <ul className="space-y-2 pt-2 text-xs text-slate-600">
-                  {service.advantages.slice(0, 2).map((adv, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
-                      <span>{adv}</span>
-                    </li>
-                  ))}
-                </ul>
+                {service.advantages.length > 0 && (
+                  <ul className="space-y-2 pt-2 text-xs text-slate-600">
+                    {service.advantages.slice(0, 2).map((adv, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <Check className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                        <span>{adv}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               {/* Bottom Card Footer */}
@@ -147,10 +148,12 @@ export const ServicesSection: React.FC = () => {
 
             {/* Modal Body */}
             <div className="space-y-6 text-sm text-slate-600 leading-relaxed">
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Описание процедуры</h4>
-                <p>{selectedService.fullDesc}</p>
-              </div>
+              {selectedService.fullDesc && (
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Описание процедуры</h4>
+                  <p>{selectedService.fullDesc}</p>
+                </div>
+              )}
 
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Показания к лечению</h4>
@@ -164,47 +167,51 @@ export const ServicesSection: React.FC = () => {
                 </ul>
               </div>
 
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Ключевые преимущества в «Доктор Ли»</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {selectedService.advantages.map((adv, i) => (
-                    <div key={i} className="p-3 rounded-lg bg-teal-50/60 border border-teal-100 text-slate-800 text-xs flex items-start gap-2">
-                      <Check className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
-                      <span>{adv}</span>
-                    </div>
-                  ))}
+              {selectedService.advantages.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Ключевые преимущества в «Доктор Ли»</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {selectedService.advantages.map((adv, i) => (
+                      <div key={i} className="p-3 rounded-lg bg-teal-50/60 border border-teal-100 text-slate-800 text-xs flex items-start gap-2">
+                        <Check className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
+                        <span>{adv}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Doctors responsible */}
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Приём ведут специалисты</h4>
-                <div className="flex flex-wrap gap-2">
-                  {selectedService.doctorIds.map((docId) => {
-                    const doc = DOCTORS.find((d) => d.id === docId);
-                    if (!doc) return null;
-                    return (
-                      <div key={docId} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs">
-                        {doc.photo ? (
-                          <img
-                            src={doc.photo}
-                            alt=""
-                            width={24}
-                            height={24}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-6 h-6 rounded-full object-cover object-top shrink-0"
-                          />
-                        ) : (
-                          <span className="font-bold text-teal-800">{doc.initials}</span>
-                        )}
-                        <span>{doc.name}</span>
-                        <span className="text-slate-400">({doc.speciality.replace('Врач ', '')})</span>
-                      </div>
-                    );
-                  })}
+              {selectedService.doctorIds.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">Приём ведут специалисты</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedService.doctorIds.map((docId) => {
+                      const doc = DOCTORS.find((d) => d.id === docId);
+                      if (!doc) return null;
+                      return (
+                        <div key={docId} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs">
+                          {doc.photo ? (
+                            <img
+                              src={doc.photo}
+                              alt=""
+                              width={24}
+                              height={24}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-6 h-6 rounded-full object-cover object-top shrink-0"
+                            />
+                          ) : (
+                            <span className="font-bold text-teal-800">{doc.initials}</span>
+                          )}
+                          <span>{doc.name}</span>
+                          <span className="text-slate-400">({doc.speciality.replace('Врач ', '')})</span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             {/* Modal Footer */}
