@@ -6,6 +6,7 @@ export interface Doctor {
   experience: string;
   education: string[];
   initials: string;
+  photo: string;
 }
 
 export interface ServiceDetail {
@@ -67,6 +68,7 @@ export const DOCTORS: Doctor[] = [
     speciality: 'Врач стоматолог-терапевт',
     experience: 'Стаж более 24 лет',
     initials: 'ЛВВ',
+    photo: '/images/doctors/li-vadim.webp',
     education: [
       'Новосибирский государственный медицинский университет (НГМУ)',
       'Специализация: Терапевтическая стоматология и микроэндодонтия',
@@ -80,6 +82,7 @@ export const DOCTORS: Doctor[] = [
     speciality: 'Врач стоматолог хирург-имплантолог',
     experience: 'Стаж 18 лет',
     initials: 'ЗСВ',
+    photo: '/images/doctors/zubarev-sergey.webp',
     education: [
       'Новосибирский государственный медицинский университет',
       'Клиническая интернатура по хирургической стоматологии',
@@ -93,6 +96,7 @@ export const DOCTORS: Doctor[] = [
     speciality: 'Врач стоматолог-ортопед',
     experience: 'Стаж 15 лет',
     initials: 'СЭБ',
+    photo: '/images/doctors/saryev-elmir.webp',
     education: [
       'Высшее медицинское образование, стоматологический факультет',
       'Ординатура по ортопедической стоматологии',
@@ -106,6 +110,7 @@ export const DOCTORS: Doctor[] = [
     speciality: 'Врач стоматолог-ортопед',
     experience: 'Стаж 10 лет',
     initials: 'ЛДВ',
+    photo: '/images/doctors/li-dmitriy.webp',
     education: [
       'Новосибирский государственный медицинский университет',
       'Специализация: Ортопедическая стоматология',
@@ -119,6 +124,7 @@ export const DOCTORS: Doctor[] = [
     speciality: 'Врач стоматолог хирург-имплантолог',
     experience: 'Стаж 8 лет',
     initials: 'ЛОВ',
+    photo: '/images/doctors/li-oleg.webp',
     education: [
       'НГМУ, Стоматологический факультет',
       'Повышение квалификации по превентивной и терапевтической стоматологии'
@@ -131,6 +137,7 @@ export const DOCTORS: Doctor[] = [
     speciality: 'Сестринское дело в стоматологии',
     experience: 'Стаж более 20 лет',
     initials: 'ГНИ',
+    photo: '/images/doctors/gushchina-nina.webp',
     education: [
       'Новосибирский медицинский колледж',
       'Высшая квалификационная категория по организации сестринского дела в стоматологии'

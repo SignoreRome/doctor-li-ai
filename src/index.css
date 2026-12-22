@@ -93,3 +93,7 @@ html.a11y-hide-images picture,
 html.a11y-hide-images video {
   display: none !important;
 }
+
+html.a11y-hide-images .doctor-photo {
+  display: none !important;
+}

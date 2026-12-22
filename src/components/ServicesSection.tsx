@@ -185,7 +185,19 @@ export const ServicesSection: React.FC = () => {
                     if (!doc) return null;
                     return (
                       <div key={docId} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs">
-                        <span className="font-bold text-teal-800">{doc.initials}</span>
+                        {doc.photo ? (
+                          <img
+                            src={doc.photo}
+                            alt=""
+                            width={24}
+                            height={24}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-6 h-6 rounded-full object-cover object-top shrink-0"
+                          />
+                        ) : (
+                          <span className="font-bold text-teal-800">{doc.initials}</span>
+                        )}
                         <span>{doc.name}</span>
                         <span className="text-slate-400">({doc.speciality.replace('Врач ', '')})</span>
                       </div>

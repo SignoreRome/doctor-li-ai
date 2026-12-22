@@ -30,26 +30,40 @@ export const DoctorsSection: React.FC = () => {
             return (
               <div
                 key={doc.id}
-                className="bg-white rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
+                className="bg-white rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md transition-all flex flex-col overflow-hidden"
               >
-                <div className="p-6 space-y-4">
-                  
-                  {/* Doctor Avatar Badge (Stylized Medical Emblem with Initials) */}
-                  <div className="flex items-center gap-4">
+                {/* Doctor Photo */}
+                {doc.photo ? (
+                  <div className="doctor-photo aspect-[4/5] w-full bg-slate-100 overflow-hidden">
+                    <img
+                      src={doc.photo}
+                      alt={`${doc.name} — ${doc.speciality}`}
+                      width={640}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <div className="p-6 pb-0">
                     <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-teal-600 to-cyan-700 text-white font-extrabold text-xl flex items-center justify-center shadow-md shadow-teal-700/20 shrink-0">
                       {doc.initials}
                     </div>
-                    <div>
-                      <span className="text-xs font-semibold text-teal-700 uppercase tracking-wide block">
-                        {doc.role}
-                      </span>
-                      <h3 className="text-lg font-bold text-slate-900 leading-snug">
-                        {doc.name}
-                      </h3>
-                      <span className="text-xs text-slate-500 font-medium">
-                        {doc.speciality}
-                      </span>
-                    </div>
+                  </div>
+                )}
+
+                <div className="p-6 space-y-4 flex-1">
+                  <div>
+                    <span className="text-xs font-semibold text-teal-700 uppercase tracking-wide block">
+                      {doc.role}
+                    </span>
+                    <h3 className="text-lg font-bold text-slate-900 leading-snug">
+                      {doc.name}
+                    </h3>
+                    <span className="text-xs text-slate-500 font-medium">
+                      {doc.speciality}
+                    </span>
                   </div>
 
                   {/* Experience Badge */}
