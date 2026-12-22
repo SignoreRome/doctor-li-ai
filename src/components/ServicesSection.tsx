@@ -101,10 +101,14 @@ export const ServicesSection: React.FC = () => {
               {/* Bottom Card Footer */}
               <div className="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] text-slate-400 block uppercase font-medium">Стоимость</span>
-                  <span className="text-base font-bold text-slate-900 tabular-nums">
-                    {service.priceLabel}
-                  </span>
+                  {service.priceLabel && (
+                    <>
+                      <span className="text-[11px] text-slate-400 block uppercase font-medium">Стоимость</span>
+                      <span className="text-base font-bold text-slate-900 tabular-nums">
+                        {service.priceLabel}
+                      </span>
+                    </>
+                  )}
                 </div>
 
                 <button
@@ -217,10 +221,14 @@ export const ServicesSection: React.FC = () => {
             {/* Modal Footer */}
             <div className="border-t border-slate-100 pt-5 flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs text-slate-400 block">Стоимость:</span>
-                <span className="text-xl font-bold text-teal-800 tabular-nums">
-                  {selectedService.priceLabel}
-                </span>
+                {selectedService.priceLabel && (
+                  <>
+                    <span className="text-xs text-slate-400 block">Стоимость:</span>
+                    <span className="text-xl font-bold text-teal-800 tabular-nums">
+                      {selectedService.priceLabel}
+                    </span>
+                  </>
+                )}
               </div>
 
               <button
