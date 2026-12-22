@@ -78,7 +78,7 @@ export const DOCTORS: Doctor[] = [
   {
     id: 'zubarev-sergey',
     name: 'Зубарев Сергей Васильевич',
-    role: 'Ведущий хирург',
+    role: 'Стоматолог-хирург',
     speciality: 'Врач стоматолог хирург-имплантолог',
     experience: 'Стаж 18 лет',
     initials: 'ЗСВ',
@@ -120,7 +120,7 @@ export const DOCTORS: Doctor[] = [
   {
     id: 'li-oleg',
     name: 'Ли Олег Вадимович',
-    role: 'Стоматолог',
+    role: 'Стоматолог-хирург',
     speciality: 'Врач стоматолог хирург-имплантолог',
     experience: 'Стаж 8 лет',
     initials: 'ЛОВ',
